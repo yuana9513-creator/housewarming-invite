@@ -214,28 +214,6 @@ Check your Browserslist config to be sure that your targets are set up correctly
 </head>
 <body class="min-h-screen flex flex-col items-center justify-start py-4 px-3 sm:py-8 sm:px-6">
 
-  <!-- Top Utility Bar -->
-  <header class="no-print w-full max-w-2xl mb-4 flex flex-wrap items-center justify-between gap-2 bg-[#470808]/90 border border-[#D4AF37]/40 rounded-full px-3 py-2 text-xs sm:text-sm text-[#F3E5AB] shadow-lg backdrop-blur">
-    <div class="flex items-center gap-2 pl-1">
-      <span class="inline-flex h-2.5 w-2.5 rounded-full bg-[#D4AF37]"></span>
-      <span class="font-medium tracking-wide">新居入伙电子请柬</span>
-    </div>
-    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-      <button id="btn-toggle-view" type="button" class="px-3 py-1 rounded-full bg-[#6E1010] hover:bg-[#8B1A1A] border border-[#D4AF37]/40 transition text-xs cursor-pointer">
-        查看请柬
-      </button>
-      <button id="btn-open-editor" type="button" class="px-3 py-1 rounded-full bg-[#6E1010] hover:bg-[#8B1A1A] border border-[#D4AF37]/40 transition text-xs cursor-pointer">
-        填写主人/宴席信息
-      </button>
-      <button id="btn-copy-wechat" type="button" class="px-3 py-1 rounded-full bg-[#D4AF37] hover:bg-[#E5C158] text-[#470808] font-semibold transition text-xs cursor-pointer">
-        复制微信请柬
-      </button>
-      <button id="btn-print" type="button" class="px-3 py-1 rounded-full bg-[#6E1010] hover:bg-[#8B1A1A] border border-[#D4AF37]/40 transition text-xs cursor-pointer">
-        打印/存PDF
-      </button>
-    </div>
-  </header>
-
   <!-- Cover Screen (Wedding-Invitation Envelope Style) -->
   <section id="cover-screen" class="w-full max-w-2xl my-auto">
     <div class="relative rounded-2xl bg-gradient-to-b from-[#8B1A1A] via-[#751212] to-[#560A0A] gold-border-frame p-6 sm:p-10 text-center text-[#F3E5AB] overflow-hidden">
@@ -555,7 +533,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       function showInvitation(withConfetti) {
         coverScreen.classList.add("hidden");
         invitationMain.classList.remove("hidden");
-        btnToggleView.textContent = "查看封面";
+        if (btnToggleView) btnToggleView.textContent = "查看封面";
         window.scrollTo({ top: 0, behavior: "smooth" });
         if (withConfetti && typeof confetti === "function") {
           confetti({
@@ -570,13 +548,13 @@ Check your Browserslist config to be sure that your targets are set up correctly
       function showCover() {
         invitationMain.classList.add("hidden");
         coverScreen.classList.remove("hidden");
-        btnToggleView.textContent = "查看请柬";
+        if (btnToggleView) btnToggleView.textContent = "查看请柬";
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
       btnOpenEnvelope.addEventListener("click", () => showInvitation(true));
 
-      btnToggleView.addEventListener("click", () => {
+      btnToggleView && btnToggleView.addEventListener("click", () => {
         if (coverScreen.classList.contains("hidden")) {
           showCover();
         } else {
@@ -588,7 +566,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
         copyText(ADDRESS_TEXT, "已复制新居地址！");
       });
 
-      btnCopyWechat.addEventListener("click", () => {
+      btnCopyWechat && btnCopyWechat.addEventListener("click", () => {
         const lines = [
           "【乔迁之喜 · 新居入伙邀请函】",
           "良辰吉日，新居落成，谨备薄酌，诚邀各位亲朋好友莅临新居欢聚，共贺乔迁之喜！",
@@ -603,14 +581,14 @@ Check your Browserslist config to be sure that your targets are set up correctly
         copyText(lines.join("\n"), "已复制微信邀请文案！");
       });
 
-      btnPrint.addEventListener("click", () => {
+      btnPrint && btnPrint.addEventListener("click", () => {
         if (!coverScreen.classList.contains("hidden")) {
           showInvitation(false);
         }
         window.print();
       });
 
-      btnOpenEditor.addEventListener("click", () => {
+      btnOpenEditor && btnOpenEditor.addEventListener("click", () => {
         document.getElementById("edit-host").value = metaState.host;
         document.getElementById("edit-time").value = metaState.time;
         document.getElementById("edit-phone").value = metaState.phone;
